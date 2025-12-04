@@ -165,7 +165,7 @@ public class ConsoleUI {
     private int getIntInput() {
         while (!scanner.hasNextInt()) {
             System.out.println("Пожалуйста, введите число.");
-            scanner.next(); // Очистить некорректный ввод
+            scanner.next();
             System.out.print("Введите число: ");
         }
         int input = scanner.nextInt();
