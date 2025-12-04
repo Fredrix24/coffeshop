@@ -2,7 +2,7 @@ package com.coffeeshop.beverage;
 
 public abstract class Beverage {
     protected String description;
-    protected double cost; // Базовая стоимость
+    protected double cost;
 
     public String getDescription() {
         return description;
@@ -12,6 +12,5 @@ public abstract class Beverage {
         return cost;
     }
 
-    // Рассчитывает стоимость напитка с учетом модификаторов (например, размер)
     public abstract double calculateCost();
 }

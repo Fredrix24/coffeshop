@@ -2,20 +2,17 @@ package com.coffeeshop.order;
 
 import com.coffeeshop.beverage.Beverage;
 
-// Убрана зависимость от java.util.UUID
-// import java.util.UUID;
-
 public class Order {
-    private static int nextOrderId = 1; // Статический счетчик для ID
+    private static int nextOrderId = 1;
 
     private String orderId;
     private Beverage beverage;
-    private String serviceType; // "В зале" или "На вынос"
-    private double finalPrice; // Теперь поле для итоговой стоимости
+    private String serviceType;
+    private double finalPrice;
 
     public Order() {
-        this.orderId = String.valueOf(nextOrderId++); // Используем счетчик
-        this.serviceType = "В зале"; // По умолчанию
+        this.orderId = String.valueOf(nextOrderId++);
+        this.serviceType = "В зале";
     }
 
     public String getOrderId() { return orderId; }
@@ -23,7 +20,7 @@ public class Order {
     public void setBeverage(Beverage beverage) { this.beverage = beverage; }
     public String getServiceType() { return serviceType; }
     public void setServiceType(String serviceType) { this.serviceType = serviceType; }
-    public double getFinalPrice() { return finalPrice; } // Геттер для финальной стоимости
+    public double getFinalPrice() { return finalPrice; }
 
     public void calculateFinalPrice() {
         if (this.beverage != null) {
@@ -41,8 +38,4 @@ public class Order {
         calculateFinalPrice();
         System.out.println("Заказ " + orderId + " оформлен. Напиток: " + this.beverage.getDescription() + ", Стоимость: $" + String.format("%.2f", this.finalPrice));
     }
-
-    public void pay() { /* Имитация оплаты */ }
-    public void complete() { /* Имитация завершения */ }
-    public void cancel() { /* Имитация отмены */ }
 }

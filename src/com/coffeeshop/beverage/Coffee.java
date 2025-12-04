@@ -1,16 +1,15 @@
 package com.coffeeshop.beverage;
 
 public class Coffee extends Beverage {
-    private String coffeeType; // Например: "Кофе", "Эспрессо", "Капучино", "Латте"
-    private String size; // Например: "Маленький", "Средний", "Большой"
-    private double sizeMultiplier = 1.0; // Множитель цены в зависимости от размера
+    private String coffeeType;
+    private String size;
+    private double sizeMultiplier = 1.0;
 
-    // Конструктор, принимающий тип кофе и базовую цену
     public Coffee(String coffeeType, double baseCost) {
         this.coffeeType = coffeeType;
         this.cost = baseCost;
-        this.description = coffeeType; // По умолчанию
-        this.size = "Средний"; // По умолчанию
+        this.description = coffeeType;
+        this.size = "Средний";
         this.sizeMultiplier = 1.0;
     }
 
@@ -42,7 +41,6 @@ public class Coffee extends Beverage {
 
     @Override
     public double calculateCost() {
-        // Стоимость зависит от базовой цены и множителя размера
         return this.cost * this.sizeMultiplier;
     }
 

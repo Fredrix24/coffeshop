@@ -3,11 +3,7 @@ package com.coffeeshop.ui;
 import com.coffeeshop.beverage.BaseBeverageFactory;
 import com.coffeeshop.order.Order;
 import com.coffeeshop.order.orderbuilder.ConcreteBeverageOrderBuilder;
-import com.coffeeshop.config.AppConfig;
-import com.coffeeshop.menu.Menu;
-import com.coffeeshop.menu.MenuRepository;
 import com.coffeeshop.commands.Command;
-import com.coffeeshop.commands.UndoableCommand;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,9 +18,7 @@ public class CoffeeShopApp {
     private ConcreteBeverageOrderBuilder orderBuilder;
 
     private Map<String, Order> orders = new HashMap<>();
-    private Stack<Command> commandHistory = new Stack<>(); // Этот стек теперь пуст, т.к. Undo убран
-
-    // Singleton Patterns для AppConfig, MenuRepository - без изменений
+    private Stack<Command> commandHistory = new Stack<>();
 
     public static class AppConfig {
         private static AppConfig instance;
@@ -82,16 +76,11 @@ public class CoffeeShopApp {
     public Order getOrder(String orderId) { return orders.get(orderId); }
 
     public void executeCommand(Command command) {
-        // commandHistory.push(command); // Удален вызов push, т.к. Undo убран
-        command.execute(); // Просто выполняем команду
+        command.execute();
     }
-
-    // Метод undoLastCommand удален
-    // public void undoLastCommand() { ... }
 
     public Map<String, Order> getAllOrders() { return orders; }
 
-    // Метод для вызова предпросмотра из UI
     public void showOrderPreview(Order order) {
         ConsoleUI ui = new ConsoleUI();
         ui.showOrderPreview(order);

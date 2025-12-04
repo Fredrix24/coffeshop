@@ -1,11 +1,6 @@
 package com.coffeeshop.beverage;
 import com.coffeeshop.config.AddOnConfig;
 
-// Добавлен импорт для списка добавок
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Map;
-
 public class BaseBeverageFactory {
     public Beverage createBeverage(String type) {
         switch (type.toLowerCase()) {
@@ -24,15 +19,13 @@ public class BaseBeverageFactory {
         }
     }
 
-    // Добавляет ингредиент к напитку, передавая его стоимость
     public Beverage addIngredient(Beverage beverage, String ingredientName) {
-        // Получаем стоимость добавки из конфигурации
         double ingredientCost = AddOnConfig.getInstance().getAddOnPrice(ingredientName);
         if (ingredientCost > 0) {
             return new IngredientDecorator(beverage, ingredientName, ingredientCost);
         } else {
             System.out.println("Неизвестная добавка: " + ingredientName);
-            return beverage; // Возвращаем исходный напиток, если добавка неизвестна
+            return beverage;
         }
     }
 }

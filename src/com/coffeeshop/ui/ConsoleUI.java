@@ -1,7 +1,6 @@
 package com.coffeeshop.ui;
 
 import com.coffeeshop.beverage.Beverage;
-import com.coffeeshop.beverage.BaseBeverageFactory;
 import com.coffeeshop.order.Order;
 import com.coffeeshop.order.orderbuilder.ConcreteBeverageOrderBuilder;
 import com.coffeeshop.commands.*;
@@ -39,10 +38,7 @@ public class ConsoleUI {
                 case "3":
                     checkout();
                     break;
-                // case "4": // Кнопка "Отменить Действие" удалена
-                //     undoLastAction();
-                //     break;
-                case "4": // Теперь выход 5-й пункт, а этот - 4-й
+                case "4":
                     System.out.println("Спасибо за посещение CoffeeShop!");
                     scanner.close();
                     return;
@@ -56,16 +52,14 @@ public class ConsoleUI {
         System.out.println("\n--- Главное Меню ---");
         System.out.println("1. Сделать заказ");
         System.out.println("2. Посмотреть корзину");
-        System.out.println("3. Оформить заказ (Checkout)");
-        // System.out.println("4. Отменить последнее действие"); // Удалено
-        System.out.println("4. Выход"); // Новый пункт меню
+        System.out.println("3. Оформить заказ");
+        System.out.println("4. Выход");
         System.out.println("--------------------");
     }
 
     private void makeOrder() {
         System.out.println("\n--- Сделать заказ ---");
 
-        // Выбор напитка
         System.out.println("Выберите напиток:");
         List<Map.Entry<String, Double>> menuItems = new ArrayList<>(app.getMenu().getItems().entrySet());
         for (int i = 0; i < menuItems.size(); i++) {
@@ -85,7 +79,6 @@ public class ConsoleUI {
         ConcreteBeverageOrderBuilder builder = app.getOrderBuilder();
         builder.setBeverage(baseBeverage);
 
-        // Выбор размера (для кофе и чая)
         if (baseBeverage instanceof com.coffeeshop.beverage.Coffee || baseBeverage instanceof com.coffeeshop.beverage.Tea) {
             System.out.println("Выберите размер:");
             System.out.println("1. Маленький");
@@ -103,7 +96,6 @@ public class ConsoleUI {
             builder.setSize(size);
         }
 
-        // Выбор добавок
         System.out.println("Выберите добавки (введите номера через запятую, или 'нет'):");
         List<String> availableAddOns = new ArrayList<>(AddOnConfig.getInstance().getAddOnPrices().keySet());
         for (int i = 0; i < availableAddOns.size(); i++) {
@@ -128,7 +120,6 @@ public class ConsoleUI {
             }
         }
 
-        // Выбор типа обслуживания
         System.out.println("Выберите тип обслуживания:");
         System.out.println("1. В зале");
         System.out.println("2. На вынос");
@@ -160,10 +151,6 @@ public class ConsoleUI {
         app.executeCommand(command);
     }
 
-    // Метод undoLastAction удален
-    // private void undoLastAction() { app.undoLastCommand(); }
-
-    // Метод предпросмотра заказа теперь показывает цены
     public void showOrderPreview(Order order) {
         System.out.println("\n--- Предпросмотр Заказа ---");
         System.out.println("ID Заказа: " + order.getOrderId());
@@ -175,7 +162,6 @@ public class ConsoleUI {
         System.out.println("-------------------------\n");
     }
 
-    // Вспомогательный метод для получения целочисленного ввода
     private int getIntInput() {
         while (!scanner.hasNextInt()) {
             System.out.println("Пожалуйста, введите число.");
@@ -183,7 +169,7 @@ public class ConsoleUI {
             System.out.print("Введите число: ");
         }
         int input = scanner.nextInt();
-        scanner.nextLine(); // Потребление новой строки после чтения числа
+        scanner.nextLine();
         return input;
     }
 }

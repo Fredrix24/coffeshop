@@ -21,10 +21,10 @@ public class CheckoutCommand implements UndoableCommand {
             }
 
             System.out.println("Оформляем заказ: " + orderId);
-            order.processOrder(); // Теперь processOrder() рассчитывает и выводит стоимость
+            order.processOrder();
 
-            CoffeeShopApp.getInstance().getAllOrders().remove(orderId); // Удаляем из корзины
-            CoffeeShopApp.getInstance().showOrderPreview(order); // Показываем предпросмотр
+            CoffeeShopApp.getInstance().getAllOrders().remove(orderId);
+            CoffeeShopApp.getInstance().showOrderPreview(order);
             return true;
         } else {
             System.out.println("Заказ с ID " + orderId + " не найден для оформления.");

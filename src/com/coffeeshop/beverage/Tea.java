@@ -1,13 +1,13 @@
 package com.coffeeshop.beverage;
 
 public class Tea extends Beverage {
-    private String size; // Например: "Маленький", "Средний", "Большой"
+    private String size;
     private double sizeMultiplier = 1.0;
 
     public Tea() {
         this.description = "Чай";
         this.cost = 2.00;
-        this.size = "Средний"; // По умолчанию
+        this.size = "Средний";
         this.sizeMultiplier = 1.0;
     }
 

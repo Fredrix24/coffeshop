@@ -3,8 +3,8 @@ package com.coffeeshop.order.orderbuilder;
 import com.coffeeshop.beverage.Beverage;
 import com.coffeeshop.beverage.BaseBeverageFactory;
 import com.coffeeshop.order.Order;
-import com.coffeeshop.beverage.Coffee; // Импорт Coffee
-import com.coffeeshop.beverage.Tea;   // Импорт Tea
+import com.coffeeshop.beverage.Coffee;
+import com.coffeeshop.beverage.Tea;
 
 public class ConcreteBeverageOrderBuilder implements BeverageOrderBuilder {
     private Beverage baseBeverage;
@@ -30,7 +30,6 @@ public class ConcreteBeverageOrderBuilder implements BeverageOrderBuilder {
 
     @Override
     public BeverageOrderBuilder setSize(String size) {
-        // Исправлено: Теперь проверяем instanceof и для Coffee, и для Tea
         if (this.customizedBeverage instanceof Coffee) {
             Coffee coffee = (Coffee) this.customizedBeverage;
             coffee.setSize(size);
